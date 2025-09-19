@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CV Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    .form-container {
+      width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group span {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #444;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>CV Generator Form</h2>
+    <form method="POST">
+      {% csrf_token %}
+      
+      <div class="form-group">
+        <span>Name:</span>
+        <input type="text" name="name" maxlength="200" required>
+      </div>
+      
+      <div class="form-group">
+        <span>Phone Number:</span>
+        <input type="text" name="phone_no" maxlength="200" required>
+      </div>
+      
+      <div class="form-group">
+        <span>Email:</span>
+        <input type="email" name="email" required>
+      </div>
+      
+      <div class="form-group">
+        <span>Summary:</span>
+        <textarea name="summary" maxlength="3000" rows="5" required></textarea>
+      </div>
+      
+      <div class="form-group">
+        <span>Degree:</span>
+        <input type="text" name="degree" maxlength="200">
+      </div>
+      
+      <div class="form-group">
+        <span>School:</span>
+        <input type="text" name="school" maxlength="200">
+      </div>
+      
+      <div class="form-group">
+        <span>University:</span>
+        <input type="text" name="university" maxlength="200">
+      </div>
+      
+      <div class="form-group">
+        <span>Previous Work:</span>
+        <textarea name="previous_work" maxlength="2000" rows="4"></textarea>
+      </div>
+      
+      <div class="form-group">
+        <span>Skills:</span>
+        <textarea name="skills" maxlength="2000" rows="4"></textarea>
+      </div>
+      
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profiles</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .profile-list {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .profile-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      border-bottom: 1px solid #ddd;
+    }
+    .profile-item:last-child {
+      border-bottom: none;
+    }
+    .profile-name {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+    }
+    .download-btn {
+      text-decoration: none;
+      background: #007bff;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .download-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-list">
+    {% for profile in profiles %}
+      <div class="profile-item">
+        <span class="profile-name">{{ profile.name }}</span>
+        <a href="/{{ profile.id }}/" class="download-btn">Download</a>
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>
