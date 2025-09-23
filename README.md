@@ -1,0 +1,1 @@
+A web-based application that allows users to create professional resumes quickly and efficiently. The tool collects user inputs such as personal details, education, work experience, skills, and achievements, and generates a well-formatted CV in PDF or downloadable document format.
